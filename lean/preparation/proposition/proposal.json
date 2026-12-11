@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X=\\mathbb F_2^8$. Does there exist a quadratic APN map $F:X\\to X$ with amplitude distribution $[0^{222},2^{20},4^{13}]$?",
+      "id": "ambient-and-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  let V := Fin 8 → ZMod 2\n  ∃ (F : V → V) (B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $X=\\mathbb F_2^8$ with its usual dot product. A map $F:X\\to X$ is quadratic when every coordinate function has Boolean degree at most two, equivalently when\n$$B_F(x,y)=F(x+y)+F(x)+F(y)+F(0)$$\nis bilinear over $\\mathbb F_2$.",
+      "id": "quadratic-polarization",
+      "lean_fragment": "  ∃ (F : V → V) (B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] V),\n    let walsh : V → V → ℤ := fun b a =>\n      Finset.univ.sum (fun x : V =>\n        if Finset.univ.sum (fun j : Fin 8 => b j * F x j + a j * x j) = 0\n        then (1 : ℤ) else -1)\n    let hasAmplitude : V → ℕ → Prop := fun b m =>\n      (∀ a : V, Int.natAbs (walsh b a) ≤ m) ∧\n        (∃ a : V, Int.natAbs (walsh b a) = m)\n    (∀ x y : V, B x y = F (x + y) + F x + F y + F 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is almost perfect nonlinear (APN) if for every $a\\in X\\setminus\\{0\\}$ and every $z\\in X$,\n$$\\left|\\{x\\in X:F(x+a)+F(x)=z\\}\\right|\\le 2.$$",
+      "id": "apn-differential-fibers",
+      "lean_fragment": "    (∀ a z : V, a ≠ 0 →\n      (Finset.univ.filter (fun x : V => F (x + a) + F x = z)).card ≤ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonzero component index $b\\in X$, put\n$$W_F(b,a)=\\sum_{x\\in X}(-1)^{b\\cdot F(x)+a\\cdot x},\\qquad A_F(b)=\\max_{a\\in X}|W_F(b,a)|.$$",
+      "id": "walsh-coefficients",
+      "lean_fragment": "    let walsh : V → V → ℤ := fun b a =>\n      Finset.univ.sum (fun x : V =>\n        if Finset.univ.sum (fun j : Fin 8 => b j * F x j + a j * x j) = 0\n        then (1 : ℤ) else -1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$W_F(b,a)=\\sum_{x\\in X}(-1)^{b\\cdot F(x)+a\\cdot x},\\qquad A_F(b)=\\max_{a\\in X}|W_F(b,a)|.$$\nThe exponent is the bit obtained by arithmetic in $\\mathbb F_2$, interpreted as zero or one. In the paper's amplitude distribution notation, an index $r$ denotes component amplitude $2^{(8+r)/2}$ and the exponent on that index gives its multiplicity among the nonzero component indices.",
+      "id": "component-amplitude",
+      "lean_fragment": "    let hasAmplitude : V → ℕ → Prop := fun b m =>\n      (∀ a : V, Int.natAbs (walsh b a) ≤ m) ∧\n        (∃ a : V, Int.natAbs (walsh b a) = m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Precisely, among the nonzero component indices $b\\in X$, the amplitude $A_F(b)$ must be $16$ for exactly $222$ indices, $32$ for exactly $20$ indices, and $64$ for exactly $13$ indices, with no other amplitude.",
+      "id": "exhaustion-of-nonzero-components",
+      "lean_fragment": "    (∀ b : V, b ≠ 0 →\n      hasAmplitude b 16 ∨ hasAmplitude b 32 ∨ hasAmplitude b 64) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "among the nonzero component indices $b\\in X$, the amplitude $A_F(b)$ must be $16$ for exactly $222$ indices",
+      "id": "amplitude-sixteen-count",
+      "lean_fragment": "    Set.ncard {b : V | b ≠ 0 ∧ hasAmplitude b 16} = 222 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$32$ for exactly $20$ indices",
+      "id": "amplitude-thirty-two-count",
+      "lean_fragment": "    Set.ncard {b : V | b ≠ 0 ∧ hasAmplitude b 32} = 20 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$64$ for exactly $13$ indices",
+      "id": "amplitude-sixty-four-count",
+      "lean_fragment": "    Set.ncard {b : V | b ≠ 0 ∧ hasAmplitude b 64} = 13",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b7cc1cbcfbf397815af5712b5e09a024360b0c8",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition asks for a quadratic almost perfect nonlinear self-map of the eight-dimensional binary vector space with exactly two hundred twenty-two components of amplitude sixteen, twenty of amplitude thirty-two, and thirteen of amplitude sixty-four among its nontrivial components.",
+      "credit": "Sophie Hannah Bénéteau, Nicolas Goluboff, Lukas Kölsch and Divyesh Vaghasiya pose the family in Open Problem Six dot One on page thirteen of version three of On the Walsh spectra of quadratic APN functions. The fixed Trureturing archive gives the preceding exclusions and lower bounds and records the fourth case as unresolved within the sources checked.",
+      "motivation": "The fourth candidate tests whether an eight-dimensional quadratic almost perfect nonlinear map can simultaneously attain the improved lower bounds on its nontrivial non-bent and semi-bent components.",
+      "statement": "Let $X=\\mathbb F_2^8$. Does there exist a quadratic APN map $F:X\\to X$ with amplitude distribution $[0^{222},2^{20},4^{13}]$?\n\nPrecisely, among the nonzero component indices $b\\in X$, the amplitude $A_F(b)$ must be $16$ for exactly $222$ indices, $32$ for exactly $20$ indices, and $64$ for exactly $13$ indices, with no other amplitude. This is the case $i=4$ in the original question, which asks about the distributions $[0^{238-4i},2^{5i},4^{17-i}]$ for $1\\le i\\le 12$.",
+      "title": "Eight-dimensional quadratic APN amplitude distribution, case four"
+    },
+    "zh": {
+      "contribution": "本站将第四种情形登记为一个存在性命题，询问八维二元向量空间上是否存在这样的二次几乎完全非线性自映射。其非平凡分量中，振幅为十六、三十二和六十四的分量分别恰有二百二十二个、二十个和十三个。",
+      "credit": "Sophie Hannah Bénéteau、Nicolas Goluboff、Lukas Kölsch 和 Divyesh Vaghasiya 在《论二次几乎完全非线性函数的沃尔什谱》第三版第十三页的开放问题六点一中提出这一族问题。固定的 Trureturing 档案给出了前三种情形的排除和改进下界，并记载第四种情形在所核对的资料中仍未解决。",
+      "motivation": "实现第四种候选分布就能让同一个八维二次几乎完全非线性映射同时达到非平凡非弯曲分量数和半弯曲分量数的改进下界。",
+      "statement": "记 $X=\\mathbb F_2^8$。是否存在二次 APN 映射 $F:X\\to X$，使其振幅分布为 $[0^{222},2^{20},4^{13}]$？\n\n具体而言，在非零分量指标 $b\\in X$ 中，恰有 $222$ 个满足 $A_F(b)=16$，恰有 $20$ 个满足 $A_F(b)=32$，恰有 $13$ 个满足 $A_F(b)=64$，并且没有其他振幅。这是原问题询问 $1\\le i\\le12$ 时分布 $[0^{238-4i},2^{5i},4^{17-i}]$ 能否实现的 $i=4$ 子问。",
+      "title": "八维二次 APN 映射振幅分布的第四种情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054637-61E2-BeneteauEightDimensionalWalshAmplitudeCaseFour",
+  "review_scope": {
+    "boundary_cases": "Zero frequency and zero output value remain in their quantified domains. The map may have a nonzero value at the origin. Translation by a nonzero direction pairs the points of each nonempty differential fiber.",
+    "correspondence": {
+      "conclusion": "There exists such a self-map whose nontrivial components have amplitudes sixteen, thirty-two and sixty-four with multiplicities two hundred twenty-two, twenty and thirteen, respectively, and whose nontrivial components all have one of those amplitudes.",
+      "correspondence": "The coordinate sum computes the source dot products. The attained upper bound defines the maximum absolute coefficient, and the three finite cardinalities specialize the source multiplicities at the fourth index.",
+      "definitions": "Definitions One dot One through One dot Three and the intervening text give differential uniformity, the Walsh coefficients, the quadratic condition and the amplitude multiset convention.",
+      "hypotheses": "The same self-map of the eight-dimensional binary vector space must be quadratic and almost perfect nonlinear, expressed by bilinear polarization and by the universal differential fiber bound.",
+      "reviewer": "site-review-BxfyzTD1fYfYwtF7waoS26sUC_MMaPC7qjY9sLJHCss",
+      "scope": "The four paper authors ask the existence question. Theorem Four dot Five lists necessary candidates, and the fixed Trureturing exclusion and lower bounds give background about earlier cases.",
+      "source_statement": "Open Problem Six dot One, page thirteen of version three, asks about each amplitude distribution indexed from one through twelve. This record takes the fourth index."
+    },
+    "dependencies": "The Lean target imports Mathlib and defines the Walsh coefficient and amplitude predicate locally. The equivalence with positive radical dimensions in Theorem Two dot Four is used to compare sources.",
+    "domains": "All input vectors, frequencies, component indices and outputs range over eight binary coordinates. The guards remove zero only as a difference direction or a component index in the distribution.",
+    "nonvacuity": "The frequency space is inhabited, the maximum exists for each component, and the three disjoint counts sum to all 255 nonzero component indices. The required map is the existential witness.",
+    "preparer": "site-publication-7b7cc1cbcfbf397815af5712b5e09a024360b0c8",
+    "reviewer": "site-review-BxfyzTD1fYfYwtF7waoS26sUC_MMaPC7qjY9sLJHCss",
+    "source_sha256": "3db138f4d97f7e5976f769d96613b8dfa9c800405f23148da51592d84348b51e",
+    "target_digest": "002971d6056953b179e48e9b46d8a2287c13a3895c62092e1a8d2df980424539"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sophie Hannah Bénéteau",
+      "Nicolas Goluboff",
+      "Lukas Kölsch",
+      "Divyesh Vaghasiya"
+    ],
+    "locator": "Section Six, Open Problem Six dot One, page thirteen, case four of the index in the stated amplitude distribution. Theorem Four dot Five on page twelve and Definitions One dot One through One dot Three on pages one and two provide the context and definitions.",
+    "path": "README.md",
+    "prior_credit": "The four paper authors pose this case within their list of open amplitude distribution questions. The fixed TrureTuring archive gives a written exclusion of the first three cases and records this distribution as unresolved within the sources checked.",
+    "revision": "7b7cc1cbcfbf397815af5712b5e09a024360b0c8",
+    "sha256": "3db138f4d97f7e5976f769d96613b8dfa9c800405f23148da51592d84348b51e"
+  },
+  "source_digest": "3db138f4d97f7e5976f769d96613b8dfa9c800405f23148da51592d84348b51e",
+  "sources": {
+    "README.md": {
+      "sha256": "3db138f4d97f7e5976f769d96613b8dfa9c800405f23148da51592d84348b51e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let V := Fin 8 → ZMod 2\n  ∃ (F : V → V) (B : V →ₗ[ZMod 2] V →ₗ[ZMod 2] V),\n    let walsh : V → V → ℤ := fun b a =>\n      Finset.univ.sum (fun x : V =>\n        if Finset.univ.sum (fun j : Fin 8 => b j * F x j + a j * x j) = 0\n        then (1 : ℤ) else -1)\n    let hasAmplitude : V → ℕ → Prop := fun b m =>\n      (∀ a : V, Int.natAbs (walsh b a) ≤ m) ∧\n        (∃ a : V, Int.natAbs (walsh b a) = m)\n    (∀ x y : V, B x y = F (x + y) + F x + F y + F 0) ∧\n    (∀ a z : V, a ≠ 0 →\n      (Finset.univ.filter (fun x : V => F (x + a) + F x = z)).card ≤ 2) ∧\n    (∀ b : V, b ≠ 0 →\n      hasAmplitude b 16 ∨ hasAmplitude b 32 ∨ hasAmplitude b 64) ∧\n    Set.ncard {b : V | b ≠ 0 ∧ hasAmplitude b 16} = 222 ∧\n    Set.ncard {b : V | b ≠ 0 ∧ hasAmplitude b 32} = 20 ∧\n    Set.ncard {b : V | b ≠ 0 ∧ hasAmplitude b 64} = 13\n",
+    "state": "preparing",
+    "target_digest": "002971d6056953b179e48e9b46d8a2287c13a3895c62092e1a8d2df980424539"
+  },
+  "target_id": "proposition"
+}

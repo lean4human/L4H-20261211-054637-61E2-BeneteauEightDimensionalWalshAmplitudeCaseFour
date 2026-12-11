@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The map may have a nonzero value at the origin and the statement imposes no injectivity or surjectivity condition.",
+      "clause": "ambient-and-existence",
+      "conclusion": "A proof supplies a map and its polarization. A disproof rules out every such joint witness.",
+      "definitions": "Eight binary coordinates identify the space with functions from the eight-element ordinal to the field of two elements.",
+      "dependencies": "Mathlib supplies the prime field of order two, coordinate functions, and linear maps used in the binders.",
+      "hypotheses": "Both domain and codomain have dimension eight over the binary field. The witness must meet all ensuing conjuncts.",
+      "nonvacuity": "There are 256 vectors in the ambient space and many self-maps. The required differential and spectral conditions constrain the existential witness.",
+      "quantifiers": "The source asks whether a single self-map exists. Lean existentially binds that map and its bilinear polarization.",
+      "scope_and_credit": "Bénéteau, Goluboff, Kölsch and Vaghasiya pose the family in Open Problem Six dot One. The frozen goal chooses its fourth index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value at the origin is retained in the polar expression, which vanishes whenever either argument is zero.",
+      "clause": "quadratic-polarization",
+      "conclusion": "The equality with the bilinear witness expresses the quadratic hypothesis on the same map used by the remaining conjuncts.",
+      "definitions": "Every coordinate has Boolean degree at most two exactly when its polarization is bilinear. The double linear-map type gives vector-valued bilinearity.",
+      "dependencies": "The quadratic definition follows Definition One dot Two and the discussion below it on page one. Lean uses Mathlib linear maps.",
+      "hypotheses": "The field has characteristic two. Adding the value at the origin cancels the constant term and the affine part cancels under polarization.",
+      "nonvacuity": "Quadratic maps can have arbitrary affine terms. The APN and distribution conjuncts add separate restrictions on the proposed witness.",
+      "quantifiers": "The single polarization witness is linear in each argument and equals the displayed polar expression for every input pair.",
+      "scope_and_credit": "The external authors restrict the candidate list in Theorem Four dot Five to quadratic APN maps, and Definition One dot Three uses the same quadratic scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonzero direction each nonempty fiber contains the two distinct points paired by translation by that direction. Empty fibers are permitted.",
+      "clause": "apn-differential-fibers",
+      "conclusion": "Every permitted fiber has at most two points. This is equivalent to the maximum fiber size equalling two in the source definition.",
+      "definitions": "The Lean filtered finite universe is precisely the fiber of the binary difference map. Its cardinality gives the differential bound.",
+      "dependencies": "Definition One dot One on page one supplies differential uniformity. The equivalence uses addition in characteristic two and the finite ambient space.",
+      "hypotheses": "The guard discards the zero direction. The output value ranges over the full codomain and may be zero.",
+      "nonvacuity": "A nonzero direction exists in dimension eight, and choosing any input produces an attained output with at least two preimages.",
+      "quantifiers": "Every nonzero direction and every output value is tested. Each fiber counts all input vectors meeting its derivative equation.",
+      "scope_and_credit": "This is the APN condition of the four proposers applied to the same self-map as in the fourth distribution case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero frequency is included in the sum-based definition. The zero output mask is excluded only when the distribution is formed.",
+      "clause": "walsh-coefficients",
+      "conclusion": "The local Lean function computes the integer Walsh coefficient of the component indexed by the output mask at the given input frequency.",
+      "definitions": "The coordinate sum computes the two dot products in the binary field. The conditional yields the corresponding sign in the integers.",
+      "dependencies": "Definition One dot Two on page one gives the transform. Lean uses finite summation and the canonical prime field.",
+      "hypotheses": "The dot products are the ordinary binary dot products on the input and output coordinate spaces. The same candidate map appears in each term.",
+      "nonvacuity": "The coefficient is a sum of 256 defined signs. Each binary exponent is either zero or one and gives a unique integer sign.",
+      "quantifiers": "For each component index and frequency the coefficient sums over every input vector. The subsequent amplitude maximization uses all frequencies.",
+      "scope_and_credit": "The formula is the Walsh convention of the external paper and provides the component invariant for its fourth case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Frequency zero is included in both quantifiers. The absolute value treats negative and positive Walsh coefficients equally.",
+      "clause": "component-amplitude",
+      "conclusion": "The two conditions hold exactly for the component amplitude described following Definition One dot Two.",
+      "definitions": "The natural absolute value of the integer coefficient is the magnitude. The two conditions specify the attained maximum.",
+      "dependencies": "The source amplitude rule and Definition One dot Three connect the exponent index with magnitude. The Lean predicate uses finite-space attainment directly.",
+      "hypotheses": "The frequency space is finite and inhabited, and the coefficients are computed from the same map and output component index.",
+      "nonvacuity": "Finite attainment makes the maximum unique and ensures the classes for different amplitudes are disjoint.",
+      "quantifiers": "For each component and candidate magnitude, all input frequencies must satisfy the upper bound and at least one must attain it.",
+      "scope_and_credit": "The paper uses dimension eight and index values zero, two and four, which correspond to component magnitudes sixteen, thirty-two and sixty-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial component is outside the distribution. All nonzero indices are covered by the disjunction regardless of their input frequencies.",
+      "clause": "exhaustion-of-nonzero-components",
+      "conclusion": "Every nontrivial component belongs to one of the three specified amplitude classes.",
+      "definitions": "The component of a given index is the dot product of that index with the output of the candidate map.",
+      "dependencies": "Definition One dot Three on page two determines the multiset convention. The Lean disjunction records exhaustion directly.",
+      "hypotheses": "The zero output index is excluded. Every other output index contributes by its attained maximum.",
+      "nonvacuity": "There are 255 such indices and the three requested class sizes add to 255. Uniqueness of the maximum makes their membership disjoint.",
+      "quantifiers": "The disjunction applies to every nonzero output index and permits the three displayed magnitude classes.",
+      "scope_and_credit": "The phrase with no other amplitude expresses the complete distribution asked for by the original authors in their fourth case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The amplitude index zero labels magnitude sixteen. Every output index in the counted set is nonzero.",
+      "clause": "amplitude-sixteen-count",
+      "conclusion": "The first class has exactly 222 members, obtained by substituting four into the first multiplicity in the source problem.",
+      "definitions": "The first exponent in the distribution is the number of indices in the class whose amplitude index is zero.",
+      "dependencies": "Definition One dot Three identifies the magnitude from the index and Theorem Four dot Five supplies the candidate family.",
+      "hypotheses": "Membership requires a nonzero output index and the amplitude predicate for sixteen on the same candidate map.",
+      "nonvacuity": "The class size is a positive integer below the available 255 indices. Together with the other class sizes it fits the ambient count.",
+      "quantifiers": "The finite set counts every nonzero component whose attained Walsh magnitude equals sixteen.",
+      "scope_and_credit": "This is the bent-component multiplicity of the fourth case explicitly included by Bénéteau and coauthors on page thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only the component amplitude is constrained here. Walsh values at individual frequencies may include zero.",
+      "clause": "amplitude-thirty-two-count",
+      "conclusion": "The class has exactly twenty members, the second multiplicity at index four in the paper’s family.",
+      "definitions": "The distribution label two denotes amplitude thirty-two in dimension eight and is the semi-bent class.",
+      "dependencies": "The class uses Definition One dot Three and the second exponent of the family on pages twelve and thirteen.",
+      "hypotheses": "The same map must witness this count, and each counted index must be nonzero with the specified maximum.",
+      "nonvacuity": "The requested twenty indices belong to a distinct class by uniqueness of the amplitude and contribute once each to the distribution.",
+      "quantifiers": "The finite cardinal counts all nonzero output indices in the class with attained Walsh magnitude thirty-two.",
+      "scope_and_credit": "The fixed archive bounds the semi-bent count from below by twenty. The original question asks whether the exact fourth distribution occurs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Other amplitudes are governed by the preceding disjunction, and the zero component is omitted from this cardinality.",
+      "clause": "amplitude-sixty-four-count",
+      "conclusion": "Exactly thirteen components have amplitude sixty-four, the third multiplicity after specialization to index four.",
+      "definitions": "The distribution label four denotes amplitude sixty-four in dimension eight and corresponds to a four-dimensional radical by Theorem Two dot Four.",
+      "dependencies": "Definition One dot Three gives the magnitude, and Open Problem Six dot One gives the exponent of its class.",
+      "hypotheses": "The candidate map for this class is the witness shared by the other cardinalities and by the APN condition.",
+      "nonvacuity": "The thirteen indices exhaust the remaining part of the 255 nonzero indices once the other two specified disjoint classes are counted.",
+      "quantifiers": "The finite cardinal counts all nonzero output indices whose maximum absolute Walsh coefficient is sixty-four.",
+      "scope_and_credit": "This cardinality completes the positive existence proposition for the fourth instance of the external authors’ question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4107988819117ab642b3fcdb971161b06552607256bcb1dfd1432998a1729ba2",
+  "repository": "lean4human/L4H-20261211-054637-61E2-BeneteauEightDimensionalWalshAmplitudeCaseFour",
+  "reviewer_operation": "site-review-BxfyzTD1fYfYwtF7waoS26sUC_MMaPC7qjY9sLJHCss",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen question and assumptions match the fourth case of page thirteen of arXiv version three. The clauses account for the self-map and witness direction, the quadratic and differential hypotheses, the signed Walsh sum, the attained absolute maximum, the exhaustive classification of the nontrivial components, and all three exact multiplicities. The immediately preceding theorem and amplitude definition establish the quadratic scope of the question.",
+  "source_digest": "3db138f4d97f7e5976f769d96613b8dfa9c800405f23148da51592d84348b51e",
+  "target_id": "proposition"
+}
