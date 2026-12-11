@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054637-61E2-BeneteauEightDimensionalWalshAmplitudeCaseFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X=\\mathbb F_2^8$. Does there exist a quadratic APN map $F:X\\to X$ with amplitude distribution $[0^{222},2^{20},4^{13}]$?\n\nPrecisely, among the nonzero component indices $b\\in X$, the amplitude $A_F(b)$ must be $16$ for exactly $222$ indices, $32$ for exactly $20$ indices, and $64$ for exactly $13$ indices, with no other amplitude. This is the case $i=4$ in the original question, which asks about the distributions $[0^{238-4i},2^{5i},4^{17-i}]$ for $1\\le i\\le 12$.",
+          "title": "Eight-dimensional quadratic APN amplitude distribution, case four",
+          "value": "Realizing this distribution would show that both improved dimension-eight lower bounds in the cited archive, for non-bent and semi-bent components, are attained by a quadratic APN map."
+        },
+        "zh": {
+          "statement": "记 $X=\\mathbb F_2^8$。是否存在二次 APN 映射 $F:X\\to X$，使其振幅分布为 $[0^{222},2^{20},4^{13}]$？\n\n具体而言，在非零分量指标 $b\\in X$ 中，恰有 $222$ 个满足 $A_F(b)=16$，恰有 $20$ 个满足 $A_F(b)=32$，恰有 $13$ 个满足 $A_F(b)=64$，并且没有其他振幅。这是原问题询问 $1\\le i\\le12$ 时分布 $[0^{238-4i},2^{5i},4^{17-i}]$ 能否实现的 $i=4$ 子问。",
+          "title": "八维二次 APN 映射振幅分布的第四种情形",
+          "value": "实现该分布将表明固定档案中八维二次 APN 映射的非弯曲分量数与半弯曲分量数的两个改进下界都可达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sophie Hannah Bénéteau",
+          "Nicolas Goluboff",
+          "Lukas Kölsch",
+          "Divyesh Vaghasiya"
+        ],
+        "locator": "Section Six, Open Problem Six dot One, page thirteen, case four of the index in the stated amplitude distribution. Theorem Four dot Five on page twelve and Definitions One dot One through One dot Three on pages one and two provide the context and definitions.",
+        "path": "README.md",
+        "prior_credit": "The four paper authors pose this case within their list of open amplitude distribution questions. The fixed TrureTuring archive gives a written exclusion of the first three cases and records this distribution as unresolved within the sources checked.",
+        "revision": "7b7cc1cbcfbf397815af5712b5e09a024360b0c8",
+        "sha256": "3db138f4d97f7e5976f769d96613b8dfa9c800405f23148da51592d84348b51e"
+      },
+      "state": "preparing",
+      "target_digest": "002971d6056953b179e48e9b46d8a2287c13a3895c62092e1a8d2df980424539"
+    }
+  }
 }
