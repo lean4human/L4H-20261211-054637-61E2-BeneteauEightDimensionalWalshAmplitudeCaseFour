@@ -24,6 +24,30 @@
           "value": "实现该分布将表明固定档案中八维二次 APN 映射的非弯曲分量数与半弯曲分量数的两个改进下界都可达到。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero frequency and zero output value remain in their quantified domains. The map may have a nonzero value at the origin. Translation by a nonzero direction pairs the points of each nonempty differential fiber.",
+        "correspondence": {
+          "conclusion": "There exists such a self-map whose nontrivial components have amplitudes sixteen, thirty-two and sixty-four with multiplicities two hundred twenty-two, twenty and thirteen, respectively, and whose nontrivial components all have one of those amplitudes.",
+          "correspondence": "The coordinate sum computes the source dot products. The attained upper bound defines the maximum absolute coefficient, and the three finite cardinalities specialize the source multiplicities at the fourth index.",
+          "definitions": "Definitions One dot One through One dot Three and the intervening text give differential uniformity, the Walsh coefficients, the quadratic condition and the amplitude multiset convention.",
+          "hypotheses": "The same self-map of the eight-dimensional binary vector space must be quadratic and almost perfect nonlinear, expressed by bilinear polarization and by the universal differential fiber bound.",
+          "reviewer": "site-review-BxfyzTD1fYfYwtF7waoS26sUC_MMaPC7qjY9sLJHCss",
+          "scope": "The four paper authors ask the existence question. Theorem Four dot Five lists necessary candidates, and the fixed Trureturing exclusion and lower bounds give background about earlier cases.",
+          "source_statement": "Open Problem Six dot One, page thirteen of version three, asks about each amplitude distribution indexed from one through twelve. This record takes the fourth index."
+        },
+        "dependencies": "The Lean target imports Mathlib and defines the Walsh coefficient and amplitude predicate locally. The equivalence with positive radical dimensions in Theorem Two dot Four is used to compare sources.",
+        "domains": "All input vectors, frequencies, component indices and outputs range over eight binary coordinates. The guards remove zero only as a difference direction or a component index in the distribution.",
+        "evidence": {
+          "audit_sha256": "3220c07527da7eccfff615fd98c5e5a9149c3ec314b496045d6ec9fb9b15cc1d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4107988819117ab642b3fcdb971161b06552607256bcb1dfd1432998a1729ba2"
+        },
+        "nonvacuity": "The frequency space is inhabited, the maximum exists for each component, and the three disjoint counts sum to all 255 nonzero component indices. The required map is the existential witness.",
+        "preparer": "site-publication-7b7cc1cbcfbf397815af5712b5e09a024360b0c8",
+        "reviewer": "site-review-BxfyzTD1fYfYwtF7waoS26sUC_MMaPC7qjY9sLJHCss",
+        "source_sha256": "3db138f4d97f7e5976f769d96613b8dfa9c800405f23148da51592d84348b51e",
+        "target_digest": "002971d6056953b179e48e9b46d8a2287c13a3895c62092e1a8d2df980424539"
+      },
       "source": {
         "authors": [
           "Sophie Hannah Bénéteau",
@@ -37,7 +61,7 @@
         "revision": "7b7cc1cbcfbf397815af5712b5e09a024360b0c8",
         "sha256": "3db138f4d97f7e5976f769d96613b8dfa9c800405f23148da51592d84348b51e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "002971d6056953b179e48e9b46d8a2287c13a3895c62092e1a8d2df980424539"
     }
   }
